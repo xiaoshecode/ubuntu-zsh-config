@@ -1,40 +1,40 @@
 # ubuntu-zsh-config 维护说明
 
-Ubuntu、Oh My Zsh、终端主题和 Conda 初始化脚本。
+极简 Ubuntu Zsh 配置与安装脚本（对齐当前 macOS 的无框架 Zsh 组合）。
 
-- 上游：https://github.com/yihuai-gao/ubuntu-config
+- 初始上游：https://github.com/yihuai-gao/ubuntu-config
 - 在线文档：https://xiaoshecode.github.io/xiaoshecode/repos/ubuntu-zsh-config/
-- 检查日期：2026-10-30
+- 更新日期：2026-11-28
 
 ## 环境与使用
 
-- 仅在待配置的 Ubuntu 环境使用；先阅读脚本会修改的系统包与用户配置。
+- 面向 Ubuntu 环境使用；运行 `./install.sh` 会备份已有 `~/.zshrc` 并写入极简配置。
 
-使用/检查入口（需先满足依赖条件）：
+本地语法检查入口：
 
-- `bash -n setup_ubuntu.sh`
-- `bash -n install_oh_my_zsh.sh`
+- `bash -n install.sh`
+- `zsh -n zshrc`
 
 ## 目录职责
 
-- setup_ubuntu.sh — 系统初始化
-- install_oh_my_zsh.sh / config_oh_my_zsh.sh — Shell 配置
-- install_conda.sh — Conda 安装
-- p10k.zsh — 主题配置
+- `zshrc` — 极简 Zsh 配置模板（`zsh-completions`、`zsh-autosuggestions`、`fzf`、`zoxide`、`zsh-syntax-highlighting`）
+- `install.sh` — Ubuntu 安装脚本（`apt` 优先 + `~/.local` 回退）
+- `README.md` — 安装与使用说明
 
 ## 本次整理
 
-- 新增维护文档和在线文档入口，补全用途、目录、使用路径及验证边界。
+- 移除 Oh My Zsh、Powerlevel10k、Nerd Fonts、Conda、旧 Docker 配置及冗余截图。
+- 统一为 `zshrc` + `install.sh` 极简方案，与 macOS 端当前配置保持一致。
 
 ## 检查记录
 
-- **仓库目录与入口盘点**（passed）：检查 Git 索引中的 13 个路径、README 和项目配置；不等于功能验收。
-- **完整构建与端到端运行**（not_run）：未执行安装脚本或修改本机 shell、系统包与用户配置；Ubuntu 实机安装尚待验证。
+- **脚本与配置语法检查**（passed）：`bash -n install.sh` 与 `zsh -n zshrc` 通过，并在隔离 `HOME` 中验证 `zshrc` 加载无报错。
+- **Ubuntu 实机安装**（not_run）：当前在 macOS 上完成更新，未在真实 Ubuntu 机器执行 `apt-get` 安装。
 
 ## 验证边界与待办
 
-- 未执行安装脚本或修改本机 shell、系统包与用户配置；Ubuntu 实机安装尚待验证。
+- 待在目标 Ubuntu 机器上执行 `./install.sh` 验证实机安装流程。
 
 ## 后续维护约定
 
-保留上游许可证与作者信息。沿用现有模块边界和格式配置；修复功能时同步最小回归验证。依赖或接口变更需写明迁移步骤，避免仅为目录美观搬动公开入口。
+保持极简原则：不引入重型 Shell 框架或字体强依赖；后续改动同步执行 `bash -n install.sh` 与 `zsh -n zshrc`。

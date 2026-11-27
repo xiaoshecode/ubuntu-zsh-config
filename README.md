@@ -1,74 +1,45 @@
-# One-shot configuration for Ubuntu systems
+# ubuntu-zsh-config
 
-## Usage
+极简 Ubuntu Zsh 配置，与当前 macOS 本地配置保持一致：不依赖 Oh My Zsh、Powerlevel10k 或 Nerd Fonts，仅保留 5 个高频组件。
 
+## 包含内容
 
-### Install oh-my-zsh with basic plugins (without sudo)
-```sh
-./install_oh_my_zsh.sh
-./config_oh_my_zsh.sh
+1. `zsh-completions`：增强 Tab 补全
+2. `zsh-autosuggestions`：历史命令灰色提示（按 `→` 采纳）
+3. `fzf`：模糊搜索（`Ctrl+R` 搜历史，`Ctrl+T` 搜文件）
+4. `zoxide`：智能目录跳转（`z`）
+5. `zsh-syntax-highlighting`：命令行语法高亮
+
+## 快速安装（Ubuntu）
+
+```bash
+git clone git@github.com:xiaoshecode/ubuntu-zsh-config.git
+cd ubuntu-zsh-config
+./install.sh
+exec zsh
 ```
 
-Plugins include `zsh-autocomplete`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `powerlevel10k` (theme).
+常用参数：
 
-`zsh` will source `~/.zshrc` every time it starts. If you are using `bash` and would like to switch to `zsh`, 
-please migrate your environment variables from `~/.bashrc` or `~/.bash_profile` to `~/.zshrc`. It is also recommended to copy `~/.bash_history` to `~/.zsh_history` so that the history commands can be autocompleted.
-
-Use `source ~/.zshrc` to apply the changes, or you can also open a new `zsh` terminal.
-
-### Install Nerd Fonts
-If you have not installed nerd fonts, the icons may not display correctly. You can either use another theme without icons (e.g. `ZSH_THEME="simple"` in `~/.zshrc`) or install `SauceCodePro Nerd Font` with the ttf file provided in the repository. 
-
-To install Nerd Fonts, double click the ttf file and follow the system instructions. After installation, set your terminal font either in GNOME (preference -> Profiles, usually the `Unnamed` profile -> Custom Font) or VSCode (search `Terminal Fonts` in settings) to `SauceCodePro Nerd Font`.
-
-If you are using remote ssh to connect to a server and set up a zsh environment there, you should install the font in the **local machine** instead of the server! 
-
-### Set up an ubuntu server from scratch (with sudo)
-
-```sh
-./setup_ubuntu.sh # this includes install_oh_my_zsh.sh and font installation
-./config_oh_my_zsh.sh
-```
-This will install some necessary or useful packages for a brand-new ubuntu server/pc.
-
-Some useful packages:
-- [`archey`](https://github.com/HorlogeSkynet/archey4) is a system tool to display all system information (similar to `neofetch`, but can be installed without sudo). Install through `pip install archey4`; type `archey` in terminal to use.
-    ![Alt text](images/archey.png)
-- [`ranger`](https://github.com/ranger/ranger) is a vim-like file manager in terminal. Install through `pip install ranger-fm`; type `ranger` in terminal to use; check [ranger-cheetsheet](https://gist.github.com/heroheman/aba73e47443340c35526755ef79647eb) for hotkeys. 
-    ![Alt text](images/ranger.png)
-- [`fzf`](https://github.com/junegunn/fzf) is a command line fuzzy finder. Install with `sudo apt-get install fzf` for all users or `git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install` for current user without sudo; type `fzf` or customized hotkey to use.
-    ![Alt text](images/fzf.png)
-
-### Install mamba for python virtual environments
-
-```sh
-./install_mamba.sh
+```bash
+./install.sh --ssh      # 通过 SSH 克隆回退插件（适合仅配置了 GitHub SSH 的机器）
+./install.sh --no-chsh  # 不自动修改默认登录 shell
 ```
 
-Mamba is an alternative to conda with much faster create/install speed. (Use `mamba create/install` instead of `conda create/install`; other usages are all the same.)
+## 文件结构
 
-Mambaforge is now the default version of [Miniforge](https://github.com/conda-forge/miniforge). 
+- `zshrc`：极简 Zsh 配置模板，安装时会备份原有 `~/.zshrc` 后写入
+- `install.sh`：优先使用 `apt` 安装系统包，并在旧版 Ubuntu（例如无 `zoxide` 包）或无 `sudo` 环境下自动回退到 `~/.local`
+- `MAINTENANCE.md`：维护记录与检查说明
 
+## 兼容说明
 
-## Docker test
-
-To try out the environment, please use 
-```sh
-docker build -t zsh-test .
-docker run -e "TERM=xterm-256color" -it zsh-test
-```
-
-If you are using `bash` before, you can mount your `~/.bash_history` to `/root/.zsh_history` when running the container to have a look at the command autocompletion:
-```sh
-docker build -t zsh-test .
-docker run -e "TERM=xterm-256color" --mount source=$HOME/.bash_history,target=/root/.zsh_history,type=bind -it zsh-test
-```
+- `fzf` 优先使用 `fzf --zsh`（新版 fzf），在 Ubuntu 自带的旧版 `fzf` 上自动回退到 `/usr/share/doc/fzf/examples/` 下的补全与快捷键脚本。
+- 若原有 `~/.zshrc` 存在自定义内容，安装脚本会将其备份为 `~/.zshrc.bak.<timestamp>`。
 
 ## 维护与在线文档
 
-本仓库是 [yihuai-gao/ubuntu-config](https://github.com/yihuai-gao/ubuntu-config) 的 Fork，保留上游来源、目录约定及许可证。
+本仓库最初 Fork 自 [yihuai-gao/ubuntu-config](https://github.com/yihuai-gao/ubuntu-config)，现已重构为无 Oh My Zsh 的极简版本。
 
 - [在线维护文档](https://xiaoshecode.github.io/xiaoshecode/repos/ubuntu-zsh-config/)
-- [仓库维护说明](MAINTENANCE.md)：用途、环境、目录结构、检查结果和待验证事项。
-
-2026-10-30 的检查范围以维护说明为准；语法检查通过不代表完整构建、模型训练或硬件验证通过。
+- [仓库维护说明](MAINTENANCE.md)
